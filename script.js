@@ -18,7 +18,6 @@ function GameBoard() {
 
         if (cell.getValue() !== 0) {
             console.log("Cell already occupied");
-            return;
         }
 
         cell.addValue(player);
@@ -48,6 +47,9 @@ function Cell() {
 function GameController(playerOneName = "Player One", playerTwoName = "Player Two") {
 
     const board = GameBoard();
+    let gameOver = false;
+    let winner = null;
+    let draw = false;
 
     const players = [
         {
@@ -59,6 +61,32 @@ function GameController(playerOneName = "Player One", playerTwoName = "Player Tw
             token: 2
         }
     ]
+
+    const checkWin = (playerToken) => {
+        const winningPatterns = [
+            [[0, 0], [0, 1], [0, 2]],
+            [[1, 0], [1, 1], [1, 2]],
+            [[2, 0], [2, 1], [2, 2]],
+            [[0, 0], [1, 0], [2, 0]],
+            [[0, 1], [1, 1], [2, 1]],
+            [[0, 2], [1, 2], [2, 2]],
+            [[0, 0], [1, 1], [2, 2]],
+            [[0, 2], [1, 1], [2, 0]],
+        ];
+
+        const boardValues = board
+            .getBoard()
+            .map(row => row.map(cell => cell.getValue()));
+
+        return winningPatterns.some(pattern =>
+            pattern.every(([r, c]) => boardValues[r][c] === playerToken)
+        );
+    };
+
+    const checkDraw = () => {
+        return board.getBoard().flat().every(cell => cell.getValue() !== 0);
+    };
+
 
     let activePlayer = players[0]
 
@@ -74,8 +102,23 @@ function GameController(playerOneName = "Player One", playerTwoName = "Player Tw
     }
 
     const playRound = (row, col) => {
-        console.log(`${getActivePlayer().name} marker placed into row: ${row}, column: ${col}`);
-        board.placeMarker(row, col, getActivePlayer().token)
+
+        if (gameOver) return;
+
+
+        if (checkWin(getActivePlayer().token)) {
+            winner = getActivePlayer();
+            // console.log(`${getActivePlayer().name} wins!`);
+            gameOver = true;
+            return;
+        }
+
+        if (checkDraw()) {
+            draw = true;
+            console.log("It's a draw!");
+            gameOver = true;
+            return;
+        }
 
         switchPlayerTurn();
         printNewRound();
@@ -83,7 +126,11 @@ function GameController(playerOneName = "Player One", playerTwoName = "Player Tw
 
     printNewRound();
 
-    return { playRound, getActivePlayer, getBoard: board.getBoard }
+    const isGameOver = () => gameOver;
+    const getWinner = () => winner;
+    const isDraw = () => draw;
+
+    return { playRound, getActivePlayer, getBoard: board.getBoard, isGameOver, getWinner, isDraw }
 }
 
 // const game = GameController();
@@ -102,12 +149,20 @@ function ScreenController() {
         const board = game.getBoard();
         const activePlayer = game.getActivePlayer();
 
-        playerTurnDiv.textContent = `${activePlayer.name}'s turn`;
+        if (game.isGameOver()) {
+            if (game.isDraw()) {
+                playerTurnDiv.textContent = "It's a Draw.";
+            } else {
+                playerTurnDiv.textContent = `${game.getWinner().name} Wins!`
+            }
+        } else {
+            playerTurnDiv.textContent = `${activePlayer.name}'s turn`;
+        }
 
         const getCellDisplayValue = (value) => {
-           if(value === 1) return "X";
-           if(value === 2) return "O";
-           return "";
+            if (value === 1) return "X";
+            if (value === 2) return "O";
+            return "";
         }
 
         board.forEach((row, rowIndex) => {
@@ -118,14 +173,16 @@ function ScreenController() {
                 cellButton.dataset.column = colIndex;
                 cellButton.textContent = getCellDisplayValue(cell.getValue());
 
-                if(cell.getValue() !== 0) {
+                if (cell.getValue() !== 0 || game.isGameOver()) {
                     cellButton.disabled = true;
                 }
-                
+
                 boardDiv.appendChild(cellButton);
             });
         });
+
     };
+
 
     function clickHandlerBoard(e) {
         const selectedRow = e.target.dataset.row;
