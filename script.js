@@ -18,9 +18,11 @@ function GameBoard() {
 
         if (cell.getValue() !== 0) {
             console.log("Cell already occupied");
+            return false;
         }
 
         cell.addValue(player);
+        return true;
     }
 
     const printBoard = () => {
@@ -105,6 +107,8 @@ function GameController(playerOneName = "Player One", playerTwoName = "Player Tw
 
         if (gameOver) return;
 
+        const success = board.placeMarker(row, col, getActivePlayer().token);
+        if (!success) return;
 
         if (checkWin(getActivePlayer().token)) {
             winner = getActivePlayer();
