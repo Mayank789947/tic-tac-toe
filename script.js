@@ -46,17 +46,17 @@ function Cell() {
 }
 
 function GameController(playerOneName = "player One", playerTwoName = "Player Two") {
-    
+
     const board = GameBoard();
 
     const players = [
         {
-           name: playerOneName,
-           token: 1
+            name: playerOneName,
+            token: 1
         },
         {
-           name: playerTwoName,
-           token: 2 
+            name: playerTwoName,
+            token: 2
         }
     ]
 
@@ -74,11 +74,11 @@ function GameController(playerOneName = "player One", playerTwoName = "Player Tw
     }
 
     const playRound = (row, col) => {
-       console.log(`${getActivePlayer().name} marker placed into row: ${row}, column: ${col}`);
-       board.placeMarker(row, col, getActivePlayer().token)
+        console.log(`${getActivePlayer().name} marker placed into row: ${row}, column: ${col}`);
+        board.placeMarker(row, col, getActivePlayer().token)
 
-       switchPlayerTurn();
-       printNewRound();
+        switchPlayerTurn();
+        printNewRound();
     }
 
     printNewRound();
@@ -97,39 +97,38 @@ function ScreenController() {
     const boardDiv = document.querySelector(".board");
 
     const updateScreen = () => {
-        playerTurnDiv.textContent = "";
+        boardDiv.textContent = "";
 
         const board = game.getBoard();
         const activePlayer = game.getActivePlayer();
 
         playerTurnDiv.textContent = `${activePlayer.name}'s turn`;
 
-        board.forEach(row => {
-            row.forEach((cell, row, col) => {
+        board.forEach((row, rowIndex) => {
+            row.forEach((cell, colIndex) => {
                 const cellButton = document.createElement("button");
                 cellButton.classList.add("cell");
-                cellButton.dataset.row = row;
-                cellButton.dataset.column = col;
+                cellButton.dataset.row = rowIndex;
+                cellButton.dataset.column = colIndex;
                 cellButton.textContent = cell.getValue();
                 boardDiv.appendChild(cellButton);
-            })
-        })
+            });
+        });
+
 
         function clickHandlerBoard(e) {
-            const selectedRow = e.target.dataset.column;
+            const selectedRow = e.target.dataset.row;
             const selectedColumn = e.target.dataset.column;
 
-            if(!selectedColumn) return;
+            if (!selectedColumn) return;
 
             game.playRound(selectedRow, selectedColumn);
             updateScreen();
         }
 
-        boardDiv.addEventListener("click", clickHandlerBoard);
-
-        updateScreen();
     }
-
+    boardDiv.addEventListener("click", clickHandlerBoard);
+    updateScreen();
 }
 
 ScreenController();
