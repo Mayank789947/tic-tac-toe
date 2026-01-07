@@ -30,3 +30,16 @@ function GameBoard() {
 
     return { getBoard, placeMarker, printBoard }
 }
+
+
+function Cell() {
+    let value = 0;
+
+    const addValue = (player) => {
+        value = player;
+    }
+
+    const getValue = () => value;
+
+    return { addValue, getValue }
+}
