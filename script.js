@@ -17,10 +17,11 @@ function GameBoard() {
         const cell = board[row][column]
 
         if (cell.getValue() !== 0) {
+            console.log("Cell already occupied");
             return;
         }
 
-        cell.addMarker(player);
+        cell.addValue(player);
     }
 
     const printBoard = () => {
@@ -59,7 +60,7 @@ function GameController(playerOneName = "player One", playerTwoName = "Player Tw
         }
     ]
 
-    const activePlayer = players[0]
+    let activePlayer = players[0]
 
     const switchPlayerTurn = () => {
         activePlayer = activePlayer === players[0] ? players[1] : players[0]
@@ -69,7 +70,7 @@ function GameController(playerOneName = "player One", playerTwoName = "Player Tw
 
     const printNewRound = () => {
         board.printBoard();
-        console.log(`Placing ${getActivePlayer().name}'s turn`);
+        console.log(`${getActivePlayer().name}'s turn`);
     }
 
     const playRound = (row, col) => {
@@ -82,6 +83,53 @@ function GameController(playerOneName = "player One", playerTwoName = "Player Tw
 
     printNewRound();
 
-    return { playRound, getActivePlayer }
+    return { playRound, getActivePlayer, getBoard: board.getBoard }
 }
 
+// const game = GameController();
+// game.playRound(1, 2);
+// game.playRound(1, 2);
+// game.playRound(2, 2);
+
+function ScreenController() {
+    const game = GameController();
+    const playerTurnDiv = document.querySelector(".turn");
+    const boardDiv = document.querySelector(".board");
+
+    const updateScreen = () => {
+        playerTurnDiv.textContent = "";
+
+        const board = game.getBoard();
+        const activePlayer = game.getActivePlayer();
+
+        playerTurnDiv.textContent = `${activePlayer.name}'s turn`;
+
+        board.forEach(row => {
+            row.forEach((cell, row, col) => {
+                const cellButton = document.createElement("button");
+                cellButton.classList.add("cell");
+                cellButton.dataset.row = row;
+                cellButton.dataset.column = col;
+                cellButton.textContent = cell.getValue();
+                boardDiv.appendChild(cellButton);
+            })
+        })
+
+        function clickHandlerBoard(e) {
+            const selectedRow = e.target.dataset.column;
+            const selectedColumn = e.target.dataset.column;
+
+            if(!selectedColumn) return;
+
+            game.playRound(selectedRow, selectedColumn);
+            updateScreen();
+        }
+
+        boardDiv.addEventListener("click", clickHandlerBoard);
+
+        updateScreen();
+    }
+
+}
+
+ScreenController();
