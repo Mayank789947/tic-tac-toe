@@ -45,7 +45,7 @@ function Cell() {
     return { addValue, getValue }
 }
 
-function GameController(playerOneName = "player One", playerTwoName = "Player Two") {
+function GameController(playerOneName = "Player One", playerTwoName = "Player Two") {
 
     const board = GameBoard();
 
@@ -104,31 +104,43 @@ function ScreenController() {
 
         playerTurnDiv.textContent = `${activePlayer.name}'s turn`;
 
+        const getCellDisplayValue = (value) => {
+           if(value === 1) return "X";
+           if(value === 2) return "O";
+           return "";
+        }
+
         board.forEach((row, rowIndex) => {
             row.forEach((cell, colIndex) => {
                 const cellButton = document.createElement("button");
                 cellButton.classList.add("cell");
                 cellButton.dataset.row = rowIndex;
                 cellButton.dataset.column = colIndex;
-                cellButton.textContent = cell.getValue();
+                cellButton.textContent = getCellDisplayValue(cell.getValue());
+
+                if(cell.getValue() !== 0) {
+                    cellButton.disabled = true;
+                }
+                
                 boardDiv.appendChild(cellButton);
             });
         });
+    };
 
+    function clickHandlerBoard(e) {
+        const selectedRow = e.target.dataset.row;
+        const selectedColumn = e.target.dataset.column;
 
-        function clickHandlerBoard(e) {
-            const selectedRow = e.target.dataset.row;
-            const selectedColumn = e.target.dataset.column;
+        if (selectedRow === undefined) return;
 
-            if (!selectedColumn) return;
-
-            game.playRound(selectedRow, selectedColumn);
-            updateScreen();
-        }
-
+        game.playRound(selectedRow, selectedColumn);
+        updateScreen();
     }
+
     boardDiv.addEventListener("click", clickHandlerBoard);
+
     updateScreen();
 }
+
 
 ScreenController();
