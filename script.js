@@ -1,5 +1,4 @@
 function GameBoard() {
-
     const rows = 3;
     const columns = 3;
     const board = [];
@@ -112,14 +111,12 @@ function GameController(playerOneName = "Player One", playerTwoName = "Player Tw
 
         if (checkWin(getActivePlayer().token)) {
             winner = getActivePlayer();
-            // console.log(`${getActivePlayer().name} wins!`);
             gameOver = true;
             return;
         }
 
         if (checkDraw()) {
             draw = true;
-            console.log("It's a draw!");
             gameOver = true;
             return;
         }
@@ -137,10 +134,6 @@ function GameController(playerOneName = "Player One", playerTwoName = "Player Tw
     return { playRound, getActivePlayer, getBoard: board.getBoard, isGameOver, getWinner, isDraw }
 }
 
-// const game = GameController();
-// game.playRound(1, 2);
-// game.playRound(1, 2);
-// game.playRound(2, 2);
 
 function ScreenController() {
     let game;
@@ -155,8 +148,6 @@ function ScreenController() {
 
 
     const startGame = () => {
-        console.log(playerOneName.value);
-        console.log(playerTwoName.value);
         game = GameController(
             playerOneName.value.trim() || "Player One",
             playerTwoName.value.trim() || "Player Two"
@@ -184,11 +175,14 @@ function ScreenController() {
             
             if (game.isDraw()) {
                 playerTurnDiv.textContent = "It's a Draw.";
+                playerTurnDiv.style.color = "red";
             } else {
                 playerTurnDiv.textContent = `${game.getWinner().name} (${getCellDisplayValue(activePlayer.token)}) Wins!`
+                playerTurnDiv.style.color = "green";
             }
         } else {
             playerTurnDiv.textContent = `${activePlayer.name}'s Turn : ${getCellDisplayValue(activePlayer.token)}`;
+            playerTurnDiv.style.color = "black";
         }
 
 
@@ -235,6 +229,5 @@ function ScreenController() {
     restartBtn.addEventListener("click", restartGame);
     startBtn.addEventListener("click", startGame);
 }
-
 
 ScreenController();
