@@ -195,12 +195,14 @@ function ScreenController() {
             row.forEach((cell, colIndex) => {
                 const cellButton = document.createElement("button");
                 cellButton.classList.add("cell");
+                cellButton.classList.add("hover");
                 cellButton.dataset.row = rowIndex;
                 cellButton.dataset.column = colIndex;
                 cellButton.textContent = getCellDisplayValue(cell.getValue());
 
                 if (cell.getValue() !== 0 || game.isGameOver()) {
                     cellButton.disabled = true;
+                    cellButton.classList.remove("hover");
                 }
 
                 boardDiv.appendChild(cellButton);
