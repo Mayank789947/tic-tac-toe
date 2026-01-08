@@ -1,3 +1,28 @@
+body {
+  background-color: rgb(251, 251, 226);
+}
+
+main {
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heading {
+  margin: 0.5em;
+  font-size: 3em;
+  text-decoration: underline;
+}
+
+.turn {
+  font-size: 2em;
+}
+
 .board {
   display: grid;
   height: 500px;
@@ -7,7 +32,8 @@
   border: 1px solid black;
   gap: 2px;
   padding: 2px;
-  background-color: yellow;
+  background-color: aquamarine;
+  margin: 2em 0 5em;
 }
 
 .cell {
@@ -15,8 +41,27 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  font-size: 2rem;
+  font-size: 4rem;
   border: 1px solid grey;
-  background: lightyellow;
+  background: lightcoral;
   cursor: pointer;
+  color: rgb(0, 0, 0);
+}
+
+.cell:hover {
+  background-color: rgb(253, 253, 187);
+}
+
+.restart-btn {
+  background-color: rgb(30, 144, 255);
+  color: rgb(255, 255, 255);
+  border: none;
+  font-size: 1.4em;
+  padding: 0.5em 1em;
+  border-radius: 0.5em;
+  cursor: pointer;
+}
+
+.restart-btn:hover {
+  background-color: rgb(13, 119, 224);
 }
