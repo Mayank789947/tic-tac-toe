@@ -143,9 +143,10 @@ function GameController(playerOneName = "Player One", playerTwoName = "Player Tw
 // game.playRound(2, 2);
 
 function ScreenController() {
-    const game = GameController();
+    let game = GameController();
     const playerTurnDiv = document.querySelector(".turn");
     const boardDiv = document.querySelector(".board");
+    const restartBtn = document.querySelector(".restart-btn");
 
     const updateScreen = () => {
         boardDiv.textContent = "";
@@ -199,7 +200,13 @@ function ScreenController() {
         updateScreen();
     }
 
+    const restartGame = () => {
+        game = GameController();
+        updateScreen();
+    }
+
     boardDiv.addEventListener("click", clickHandlerBoard);
+    restartBtn.addEventListener("click", restartGame);
 
     updateScreen();
 }
