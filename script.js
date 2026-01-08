@@ -161,13 +161,13 @@ function ScreenController() {
             playerOneName.value.trim() || "Player One",
             playerTwoName.value.trim() || "Player Two"
         )
-        restartBtn.classList.add("hidden");
         updateScreen();
     }
 
 
     const updateScreen = () => {
         boardDiv.textContent = "";
+        restartBtn.classList.add("hidden");
 
         const board = game.getBoard();
         const activePlayer = game.getActivePlayer();
@@ -227,7 +227,6 @@ function ScreenController() {
             playerOneName.value.trim() || "Player One",
             playerTwoName.value.trim() || "Player Two"
         );
-        restartBtn.classList.add("hidden");
         updateScreen();
     }
 
