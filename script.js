@@ -143,10 +143,28 @@ function GameController(playerOneName = "Player One", playerTwoName = "Player Tw
 // game.playRound(2, 2);
 
 function ScreenController() {
-    let game = GameController();
+    let game;
+    const playerOneName = document.querySelector(".player-one");
+    const playerTwoName = document.querySelector(".player-two");
+
+
     const playerTurnDiv = document.querySelector(".turn");
     const boardDiv = document.querySelector(".board");
     const restartBtn = document.querySelector(".restart-btn");
+    const startBtn = document.querySelector(".start-btn");
+
+
+    const startGame = () => {
+        console.log(playerOneName.value);
+        console.log(playerTwoName.value);
+        game = GameController(
+            playerOneName.value.trim() || "Player One",
+            playerTwoName.value.trim() || "Player Two"
+        )
+        restartBtn.classList.add("hidden");
+        updateScreen();
+    }
+
 
     const updateScreen = () => {
         boardDiv.textContent = "";
@@ -161,10 +179,12 @@ function ScreenController() {
         }
 
         if (game.isGameOver()) {
+            restartBtn.classList.remove("hidden");
+            
             if (game.isDraw()) {
                 playerTurnDiv.textContent = "It's a Draw.";
             } else {
-                playerTurnDiv.textContent = `${game.getWinner().name} Wins!`
+                playerTurnDiv.textContent = `${game.getWinner().name} (${getCellDisplayValue(activePlayer.token)}) Wins!`
             }
         } else {
             playerTurnDiv.textContent = `${activePlayer.name}'s Turn : ${getCellDisplayValue(activePlayer.token)}`;
@@ -201,14 +221,17 @@ function ScreenController() {
     }
 
     const restartGame = () => {
-        game = GameController();
+        game = GameController(
+            playerOneName.value.trim() || "Player One",
+            playerTwoName.value.trim() || "Player Two"
+        );
+        restartBtn.classList.add("hidden");
         updateScreen();
     }
 
     boardDiv.addEventListener("click", clickHandlerBoard);
     restartBtn.addEventListener("click", restartGame);
-
-    updateScreen();
+    startBtn.addEventListener("click", startGame);
 }
 
 
