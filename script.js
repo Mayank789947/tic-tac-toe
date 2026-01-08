@@ -153,6 +153,12 @@ function ScreenController() {
         const board = game.getBoard();
         const activePlayer = game.getActivePlayer();
 
+        const getCellDisplayValue = (value) => {
+            if (value === 1) return "X";
+            if (value === 2) return "O";
+            return "";
+        }
+
         if (game.isGameOver()) {
             if (game.isDraw()) {
                 playerTurnDiv.textContent = "It's a Draw.";
@@ -160,14 +166,9 @@ function ScreenController() {
                 playerTurnDiv.textContent = `${game.getWinner().name} Wins!`
             }
         } else {
-            playerTurnDiv.textContent = `${activePlayer.name}'s turn`;
+            playerTurnDiv.textContent = `${activePlayer.name}'s Turn : ${getCellDisplayValue(activePlayer.token)}`;
         }
 
-        const getCellDisplayValue = (value) => {
-            if (value === 1) return "X";
-            if (value === 2) return "O";
-            return "";
-        }
 
         board.forEach((row, rowIndex) => {
             row.forEach((cell, colIndex) => {
