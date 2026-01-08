@@ -161,6 +161,7 @@ function ScreenController() {
             playerOneName.value.trim() || "Player One",
             playerTwoName.value.trim() || "Player Two"
         )
+        boardDiv.classList.remove("hidden");
         updateScreen();
     }
 
